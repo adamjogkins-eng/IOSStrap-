@@ -1,0 +1,22 @@
+name: Build Raw Dylib
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile Dylib
+        run: |
+          xcrun -sdk iphoneos clang -dynamiclib -arch arm64 \
+          -miphoneos-version-min=14.0 \
+          -framework UIKit -framework Foundation -framework CoreGraphics \
+          Optimize.mm -o Voidstrap.dylib
+
+      - name: Upload Dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: Voidstrap-Build
+          path: Voidstrap.dylib
